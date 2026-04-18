@@ -1,0 +1,5 @@
+{"dashboard":{"title":"Auth Service","uid":"auth-red","refresh":"10s","time":{"from":"now-15m","to":"now"},"panels":[
+{"title":"RPS","type":"timeseries","gridPos":{"h":8,"w":8,"x":0,"y":0},"targets":[{"expr":"sum(rate(http_server_requests_seconds_count{application=\"auth-service\"}[1m])) by (uri)","legendFormat":"{{uri}}"}],"datasource":"Prometheus"},
+{"title":"Error %","type":"timeseries","gridPos":{"h":8,"w":8,"x":8,"y":0},"targets":[{"expr":"100*sum(rate(http_server_requests_seconds_count{application=\"auth-service\",status=~\"4..|5..\"}[1m]))/sum(rate(http_server_requests_seconds_count{application=\"auth-service\"}[1m]))","legendFormat":"errors"}],"datasource":"Prometheus"},
+{"title":"Latency","type":"timeseries","gridPos":{"h":8,"w":8,"x":16,"y":0},"targets":[{"expr":"histogram_quantile(0.99, sum(rate(http_server_requests_seconds_bucket{application=\"auth-service\"}[1m])) by (le))","legendFormat":"p99"}],"datasource":"Prometheus"}
+]}}
